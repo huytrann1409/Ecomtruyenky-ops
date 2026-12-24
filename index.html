@@ -983,10 +983,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <button type="button" class="lixi-buy" id="lixiBuyBtn" data-testid="lixi-buy" onclick="lixiBuy()"></button>
         <p class="lixi-result-note" id="lixiNote">Mua nhiều cuốn đều tính giá này, tối đa 10 cuốn một đơn, tới 23:59 ngày 31/12/2026. Bạn mua ngay trên trình duyệt này để giữ giá.</p>
       </div>
-      <details class="lixi-rules">
-        <summary>Thể lệ</summary>
-        <p>Mỗi máy mở một lì xì. Mở lại trên cùng máy vẫn ra mức giá cũ. Giá lì xì áp cho từng cuốn Sách in trong đơn, tối đa 10 cuốn, tặng kèm Ebook. Mỗi lì xì thanh toán một đơn, mỗi số điện thoại mua một đơn. Không dùng chung với ưu đãi khác. <span id="lixiOdds"></span> Hết hạn 23:59 ngày 31/12/2026.</p>
-      </details>
     </div>
   </div>
 </section>
@@ -2582,7 +2578,6 @@ function lixiRender() {
     const prices = lixi.prizes.map((p) => p.price);
     lixiEl('lixiMin').textContent = lixiMoney(Math.min(...prices));
     lixiEl('lixiMax').textContent = lixiMoney(Math.max(...prices));
-    lixiEl('lixiOdds').textContent = 'Tỉ lệ: ' + lixi.prizes.map((p) => `${lixiMoney(p.price)} là ${p.percent}%`).join(', ') + '.';
   }
 
   const cardLine = lixiEl('lixiCardLine');
