@@ -526,6 +526,18 @@ section{padding:110px 48px}
 .qr-status.checking{color:#888}
 .qr-support{margin-top:14px;font-size:12px;color:var(--muted)}
 .qr-support a{color:var(--or);font-weight:600;text-decoration:none}
+.qr-overlay{overflow-y:auto}
+.qr-box{margin:auto}
+@media(max-width:480px){.qr-overlay{padding:10px}.qr-box{padding:26px 16px}.qr-ck div{padding:8px 10px;gap:6px}.qr-cp{padding:5px 8px}}
+.qr-save{display:block;width:100%;background:var(--or);color:#fff;border:none;border-radius:12px;padding:13px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;margin-bottom:8px}
+.qr-save:disabled{opacity:.6}
+.qr-save-note{font-size:12px;color:var(--brown);margin-bottom:8px;line-height:1.6}
+.qr-ck{text-align:left;border:1px solid var(--border);border-radius:12px;margin:10px 0 14px;font-size:13px}
+.qr-ck div{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--border)}
+.qr-ck div:first-child{border-top:none}
+.qr-ck span{color:var(--muted);flex:0 0 84px;font-size:12px}
+.qr-ck b{flex:1;min-width:0;color:var(--brown);overflow-wrap:anywhere}
+.qr-cp{border:1px solid var(--or);background:#fff;color:var(--or);border-radius:8px;padding:5px 10px;font-family:inherit;font-weight:700;font-size:12px;cursor:pointer}
 
 /* SUCCESS STATE */
 .qr-success{display:none;padding:16px 0}
@@ -1644,12 +1656,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="qr-step">Bước 2 / 2</div>
       <div class="qr-title">Quét QR để thanh toán</div>
       <div class="qr-amount" id="qrAmount"></div>
-      <div class="qr-content-label">Nội dung chuyển khoản — <strong>không được thay đổi</strong></div>
-      <div class="qr-content-val" id="qrContent"></div>
       <div class="qr-img-wrap">
         <img id="qrImg" src="" alt="QR thanh toán">
       </div>
-      <div class="qr-timer">Còn <strong id="qrCountdown">5:00</strong> để thanh toán</div>
+      <button type="button" class="qr-save" id="qrSave">Lưu ảnh QR</button>
+      <div class="qr-save-note" id="qrSaveNote" hidden></div>
+      <div class="qr-content-label">Hoặc chuyển khoản tay, <strong>giữ đúng nội dung</strong></div>
+      <div class="qr-ck">
+        <div><span>Ngân hàng</span><b id="ckBank"></b></div>
+        <div><span>Số tài khoản</span><b id="ckAcc"></b><button type="button" class="qr-cp" data-cp="ckAcc">Chép</button></div>
+        <div><span>Chủ tài khoản</span><b id="ckName"></b></div>
+        <div><span>Số tiền</span><b id="ckAmount"></b><button type="button" class="qr-cp" data-cp="ckAmount">Chép</button></div>
+        <div><span>Nội dung</span><b id="qrContent"></b><button type="button" class="qr-cp" data-cp="qrContent">Chép</button></div>
+      </div>
       <div class="qr-status checking" id="qrStatus">🔄 Đang chờ thanh toán...</div>
       <div class="qr-support">Cần hỗ trợ? <a href="https://zalo.me/g/vcrcrg823" target="_blank">Nhóm Zalo hỗ trợ →</a></div>
     </div>
@@ -1662,20 +1681,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <button class="success-close" onclick="doCloseQR()">Đóng</button>
     </div>
 
-    <!-- Timeout -->
-    <div class="qr-timeout" id="qrTimeout">
-      <span class="timeout-ico">⏰</span>
-      <div class="timeout-title">Hết thời gian chờ</div>
-      <div class="timeout-msg">
-        <strong>Nếu bạn đã chuyển khoản:</strong> hệ thống vẫn tự động xác nhận và gửi email trong vài phút. Vui lòng kiểm tra email, kể cả mục Spam / Promotions.<br><br>
-        <strong>Nếu chưa chuyển:</strong> tạo đơn mới để nhận mã QR mới.<br><br>
-        Sau 10 phút chưa nhận được email — liên hệ nhóm Zalo hỗ trợ.
-      </div>
-      <div class="timeout-actions">
-        <button class="btn-neworder" onclick="doCloseQR()">Tạo đơn mới</button>
-        <a href="https://zalo.me/g/vcrcrg823" target="_blank" class="btn-zalo">Nhóm Zalo hỗ trợ</a>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -2043,7 +2048,10 @@ async function doOrder() {
       });
     } catch(_){}
 
-    showQRModal(data.order_id, confirmedAmount, data.qr_url, product, confirmedQuantity);
+    const don = { id: data.order_id, amount: confirmedAmount, qr: data.qr_url, product, quantity: confirmedQuantity,
+      bank: data.bank_code, acc: data.bank_account, name: data.bank_account_name, ts: Date.now() };
+    luuDon(don);
+    showQRModal(don);
   } catch (err) {
     alert('❌ Không kết nối được server. Vui lòng kiểm tra mạng và thử lại.');
   } finally {
@@ -2052,44 +2060,53 @@ async function doOrder() {
 }
 
 // ── QR Modal ─────────────────────────────────────────────
-let pollInterval = null, countdownInterval = null, currentOrderId = null, currentProduct = null, currentAmount = null, currentQuantity = 1;
+let pollInterval = null, pollStart = 0, currentOrderId = null, currentProduct = null, currentAmount = null, currentQuantity = 1;
 
-function showQRModal(orderId, amount, qrUrl, product, quantity = 1) {
-  currentOrderId = orderId;
-  currentProduct = product || getSelectedProduct();
-  currentAmount  = Number(amount || 0);
-  currentQuantity = Number(quantity || 1);
-  document.getElementById('qrAmount').textContent = Number(amount).toLocaleString('vi-VN') + 'đ';
-  document.getElementById('qrContent').textContent = orderId;
-  document.getElementById('qrImg').src = qrUrl;
+// Nhớ đơn đang chờ 24 giờ: tải lại trang hay sang app ngân hàng rồi quay về vẫn còn QR.
+const DON_KEY = 'etk_don_cho';
+function luuDon(d) { try { localStorage.setItem(DON_KEY, JSON.stringify(d)); } catch (_) {} }
+function docDon() { try { return JSON.parse(localStorage.getItem(DON_KEY) || 'null'); } catch (_) { return null; } }
+function xoaDon() { try { localStorage.removeItem(DON_KEY); } catch (_) {} }
+
+function showQRModal(d) {
+  currentOrderId = d.id;
+  currentProduct = d.product || getSelectedProduct();
+  currentAmount  = Number(d.amount || 0);
+  currentQuantity = Number(d.quantity || 1);
+  const tien = currentAmount.toLocaleString('vi-VN') + 'đ';
+  document.getElementById('qrAmount').textContent = tien;
+  document.getElementById('qrContent').textContent = d.id;
+  document.getElementById('ckBank').textContent = d.bank || '';
+  document.getElementById('ckAcc').textContent = d.acc || '';
+  document.getElementById('ckName').textContent = d.name || '';
+  document.getElementById('ckAmount').textContent = String(currentAmount);
+  const img = document.getElementById('qrImg');
+  // Lấy qua worker để lưu được ảnh; worker lỗi thì dùng ảnh VietQR thẳng.
+  img.onerror = () => { img.onerror = null; img.removeAttribute('crossorigin'); img.src = d.qr; };
+  img.crossOrigin = 'anonymous';
+  img.src = WORKER_URL + '/qr-ck/' + encodeURIComponent(d.id) + '.png';
+  document.getElementById('qrSaveNote').hidden = true;
   document.getElementById('qrMain').style.display = 'block';
   document.getElementById('qrSuccess').classList.remove('show');
-  document.getElementById('qrTimeout').classList.remove('show');
   document.getElementById('qrStatus').textContent = '🔄 Đang chờ thanh toán...';
   document.getElementById('qrOverlay').classList.remove('hidden');
-  startCountdown(5 * 60);
-  startPolling(orderId);
-}
-
-function startCountdown(seconds) {
-  clearInterval(countdownInterval);
-  let remaining = seconds;
-  const el = document.getElementById('qrCountdown');
-  countdownInterval = setInterval(() => {
-    remaining--;
-    const m = Math.floor(remaining / 60), s = remaining % 60;
-    el.textContent = `${m}:${String(s).padStart(2,'0')}`;
-    if (remaining <= 0) { clearInterval(countdownInterval); stopPolling(); showTimeout(); }
-  }, 1000);
+  startPolling(d.id);
 }
 
 function startPolling(orderId) {
   clearInterval(pollInterval);
-  pollInterval = setInterval(async () => {
+  pollStart = Date.now();
+  const kiem = async () => {
+    const cho = Date.now() - pollStart;
+    if (cho > 15 * 60 * 1000) document.getElementById('qrStatus').textContent = 'Chưa thấy tiền vào. Nếu bạn đã chuyển, chờ thêm vài phút hoặc nhắn nhóm Zalo hỗ trợ.';
+    if (cho > 2 * 60 * 60 * 1000) return stopPolling();
     try {
       const res  = await fetch(`${WORKER_URL}/check-order?id=${orderId}`);
+      if (res.status === 404 && currentOrderId === orderId) { doCloseQR(); return; }
       const data = await res.json();
-      if (data.ok && data.status === 'PAID') {
+      if (data.ok && data.status === 'PAID' && currentOrderId === orderId) {
+        xoaDon();
+        currentOrderId = null;
         const paidAmount = Number(data.amount || currentAmount || 0);
         const paidProduct = data.product || currentProduct || '';
         const paidQuantity = Number(data.quantity || currentQuantity || 1);
@@ -2136,27 +2153,26 @@ function startPolling(orderId) {
         } catch(_){}
       }
     } catch (_) {}
-  }, 5000);
+  };
+  kiemNgay = kiem;
+  pollInterval = setInterval(kiem, 5000);
+  kiem();
 }
+let kiemNgay = null;
+document.addEventListener('visibilitychange', () => { if (!document.hidden && currentOrderId && kiemNgay) kiemNgay(); });
 
 function stopPolling() { clearInterval(pollInterval); }
-function stopAll()     { clearInterval(pollInterval); clearInterval(countdownInterval); }
+function stopAll()     { clearInterval(pollInterval); }
 
 function showSuccess() {
   document.getElementById('qrMain').style.display = 'none';
   document.getElementById('qrSuccess').classList.add('show');
 }
 
-function showTimeout() {
-  document.getElementById('qrMain').style.display = 'none';
-  document.getElementById('qrTimeout').classList.add('show');
-}
-
 // ── Smart close QR ───────────────────────────────────────
 function closeQR() {
   const successShown = document.getElementById('qrSuccess').classList.contains('show');
-  const timeoutShown = document.getElementById('qrTimeout').classList.contains('show');
-  if (successShown || timeoutShown) {
+  if (successShown) {
     doCloseQR();
   } else {
     document.getElementById('confirmOverlay').classList.remove('hidden');
@@ -2170,7 +2186,56 @@ function doCloseQR() {
   document.getElementById('confirmOverlay').classList.add('hidden');
   document.getElementById('qrOverlay').classList.add('hidden');
   currentOrderId = null; currentProduct = null; currentAmount = null; currentQuantity = 1;
+  xoaDon();
 }
+
+// ── Lưu ảnh QR (chép từ trang vé 20/12) ──
+function qrPngBlob() {
+  return new Promise((ok, fail) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      const W = 900, P = 60, c = document.createElement('canvas');
+      c.width = W; c.height = W + 150;
+      const x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, W, c.height);
+      x.imageSmoothingEnabled = false; x.drawImage(img, P, P, W - P * 2, W - P * 2);
+      x.fillStyle = '#2C1A0E'; x.textAlign = 'center';
+      x.font = '700 40px Arial, sans-serif'; x.fillText('Nội dung: ' + document.getElementById('qrContent').textContent, W / 2, W + 30);
+      x.font = '600 36px Arial, sans-serif'; x.fillText('Số tiền: ' + document.getElementById('qrAmount').textContent, W / 2, W + 90);
+      c.toBlob((b) => b ? ok(b) : fail(new Error('toBlob')), 'image/png');
+    };
+    img.onerror = () => fail(new Error('img'));
+    img.src = document.getElementById('qrImg').src;
+  });
+}
+document.getElementById('qrSave').addEventListener('click', async () => {
+  const nut = document.getElementById('qrSave'), note = document.getElementById('qrSaveNote');
+  const bao = (t) => { note.textContent = t; note.hidden = false; };
+  const ten = 'QR-thanh-toan-' + document.getElementById('qrContent').textContent + '.png';
+  nut.disabled = true; note.hidden = true;
+  try {
+    const blob = await qrPngBlob();
+    let file = null; try { file = new File([blob], ten, { type: 'image/png' }); } catch (_) {}
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); bao('Chọn "Lưu hình ảnh", rồi mở app ngân hàng và quét mã từ ảnh.'); } catch (_) {}
+    } else {
+      const u = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = u; a.download = ten; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 4000);
+      bao('Đã tải ảnh QR. Mở app ngân hàng, chọn quét mã từ ảnh.');
+    }
+  } catch (_) {
+    bao('Chưa lưu được. Bạn nhấn giữ vào ảnh QR rồi chọn "Lưu ảnh", hoặc chụp màn hình.');
+  }
+  nut.disabled = false;
+});
+document.querySelectorAll('.qr-cp').forEach((b) => b.addEventListener('click', () => {
+  const t = document.getElementById(b.dataset.cp).textContent;
+  const xong = () => { b.textContent = 'Đã chép'; setTimeout(() => { b.textContent = 'Chép'; }, 1500); };
+  const tay = () => { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); xong(); } catch (_) {} ta.remove(); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(xong, tay); else tay();
+}));
 
 // ── Preview reader ────────────────────────────────────────
 let previewBuilt = false;
@@ -2708,6 +2773,13 @@ lixiEl('botBuy').addEventListener('click', (e) => {
 window.addEventListener('pageshow', (e) => { if (e.persisted) lixiLoad(); });
 lixiBuildWheel();
 lixiLoad();
+</script>
+<script>
+window.addEventListener('load', () => {
+  const d = docDon();
+  if (d && d.id && Date.now() - d.ts < 24 * 3600 * 1000) showQRModal(d);
+  else if (d) xoaDon();
+});
 </script>
 </body>
 </html>
