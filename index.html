@@ -1582,7 +1582,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="fg full"><label class="fl">Tên công ty *</label><input class="fi" id="f-invoice-company-name" type="text" placeholder="CÔNG TY TNHH ABC"></div>
             <div class="fg"><label class="fl">Mã số thuế *</label><input class="fi" id="f-invoice-tax-code" type="text" placeholder="0312345678"></div>
             <div class="fg"><label class="fl">Email nhận hóa đơn *</label><input class="fi" id="f-invoice-email" type="email" placeholder="ketoan@congty.com"></div>
-            <div class="fg full"><label class="fl">Địa chỉ công ty (nếu có)</label><input class="fi" id="f-invoice-company-address" type="text" placeholder="Địa chỉ đăng ký thuế, nếu nhớ"></div>
+            <div class="fg full"><label class="fl">Địa chỉ công ty *</label><input class="fi" id="f-invoice-company-address" type="text" placeholder="Địa chỉ đăng ký thuế"></div>
           </div>
         </div>
 
@@ -1953,8 +1953,9 @@ function toggleInvoiceFields() {
   const companyName = document.getElementById('f-invoice-company-name');
   const taxCode = document.getElementById('f-invoice-tax-code');
   const invoiceEmail = document.getElementById('f-invoice-email');
+  const companyAddr = document.getElementById('f-invoice-company-address');
   box.style.display = checked ? 'block' : 'none';
-  companyName.required = checked; taxCode.required = checked; invoiceEmail.required = checked;
+  companyName.required = checked; taxCode.required = checked; invoiceEmail.required = checked; companyAddr.required = checked;
   if (!checked) {
     ['f-invoice-company-name','f-invoice-tax-code','f-invoice-email','f-invoice-company-address']
       .forEach(id => document.getElementById(id).classList.remove('err'));
@@ -1962,7 +1963,7 @@ function toggleInvoiceFields() {
 }
 
 // ── Clear errors on input ────────────────────────────────
-document.querySelectorAll('#f-name,#f-phone,#f-email,#f-address,#f-quantity,#f-invoice-company-name,#f-invoice-tax-code,#f-invoice-email')
+document.querySelectorAll('#f-name,#f-phone,#f-email,#f-address,#f-quantity,#f-invoice-company-name,#f-invoice-tax-code,#f-invoice-company-address,#f-invoice-email')
   .forEach(inputField => { inputField.addEventListener('input', function() { this.classList.remove('err'); }); });
 
 // ── Submit order ─────────────────────────────────────────
@@ -1995,6 +1996,7 @@ async function doOrder() {
   if (is_invoice_requested) {
     if (!invoice_company_name) { document.getElementById('f-invoice-company-name').classList.add('err'); hasErr = true; }
     if (!invoice_tax_code)     { document.getElementById('f-invoice-tax-code').classList.add('err'); hasErr = true; }
+    if (!invoice_company_address) { document.getElementById('f-invoice-company-address').classList.add('err'); hasErr = true; }
     if (!invoice_email.includes('@')) { document.getElementById('f-invoice-email').classList.add('err'); hasErr = true; }
   }
 
