@@ -797,83 +797,6 @@ button.btn-pri{
   .preview-reader-fade{border-radius:0 0 16px 16px}
 }
 
-/* LÌ XÌ CUỐI NĂM */
-#lixi{position:relative;overflow:hidden;padding:80px 48px;color:var(--cream);background:radial-gradient(120% 95% at 82% 0%,var(--or2) 0%,var(--or) 40%,#8F2A04 100%)}
-#lixi[hidden]{display:none}
-#lixi::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(245,166,35,.3) 2px,transparent 2.5px);background-size:34px 34px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
-.lixi-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:auto auto;gap:28px 56px;align-content:center;align-items:start}
-.lixi-head{grid-column:1;grid-row:1;align-self:end}
-.lixi-wheel-col{grid-column:2;grid-row:1 / span 2;align-self:center;min-width:0}
-.lixi-act{grid-column:1;grid-row:2;min-width:0}
-.lixi-wrap.no-wheel{grid-template-columns:minmax(0,560px);justify-content:center;text-align:center}
-.lixi-wrap.no-wheel .lixi-head,.lixi-wrap.no-wheel .lixi-act{grid-column:1;grid-row:auto}
-.lixi-wrap.no-wheel .lixi-result{margin-left:auto;margin-right:auto}
-.lixi-wheel-col[hidden]{display:none}
-.lixi-label{display:inline-block;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--brown);background:var(--gold);padding:6px 14px;border-radius:20px;margin-bottom:16px}
-.lixi-title{font-size:clamp(30px,4.2vw,52px);font-weight:900;line-height:1.14;letter-spacing:-1px;margin-bottom:14px;color:#fff;text-wrap:balance}
-.lixi-sub{font-size:clamp(15px,1.6vw,17px);line-height:1.75;color:#FFF3E4;max-width:560px}
-.lixi-sub strong{color:#FFE3A6;font-weight:800;white-space:nowrap}
-.lixi-wrap.no-wheel .lixi-sub{margin:0 auto}
-.lixi-open{font-family:inherit;font-size:17px;font-weight:900;color:var(--brown);background:var(--gold);border:none;border-radius:12px;padding:16px 36px;cursor:pointer;box-shadow:0 8px 0 #B9700A,0 16px 30px rgba(44,26,14,.28);transition:transform .15s,box-shadow .15s}
-.lixi-open:hover{transform:translateY(2px);box-shadow:0 6px 0 #B9700A,0 12px 24px rgba(44,26,14,.28)}
-.lixi-open:focus-visible,.lixi-buy:focus-visible,.lixi-rules summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.lixi-open:disabled{cursor:progress;opacity:.75}
-.lixi-open[hidden],.lixi-result[hidden],.lixi-msg[hidden],.lixi-buy[hidden],.lixi-price-row[hidden]{display:none}
-.lixi-msg{margin-top:16px;font-size:14px;font-weight:700;line-height:1.6;color:#FFF8F0}
-.lixi-result{scroll-margin-bottom:84px;margin-top:4px;max-width:440px;background:var(--cream);color:var(--brown);border-radius:22px;border:3px solid var(--gold);padding:22px 24px 20px;text-align:center;box-shadow:0 22px 44px rgba(44,26,14,.3)}
-.lixi-result.pop{animation:lixiPop .6s cubic-bezier(.2,1.4,.4,1)}
-@keyframes lixiPop{from{transform:translateY(22px) scale(.9);opacity:0}to{transform:none;opacity:1}}
-.lixi-result-label{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
-.lixi-result-price{font-size:clamp(46px,8vw,64px);font-weight:900;line-height:1.1;letter-spacing:-2px;color:var(--or)}
-.lixi-result-what{font-size:15px;font-weight:700;margin-bottom:14px}
-.lixi-buy{display:block;width:100%;font-family:inherit;font-size:16px;font-weight:800;color:#fff;background:var(--or);border:none;border-radius:11px;padding:15px 12px;cursor:pointer;transition:background .25s}
-.lixi-buy:hover{background:var(--brown)}
-.lixi-result-note{font-size:12.5px;line-height:1.6;color:var(--muted);margin-top:10px}
-.lixi-rules{margin-top:18px;font-size:13px;line-height:1.7;color:#FFF3E4;max-width:520px}
-.lixi-wrap.no-wheel .lixi-rules{margin-left:auto;margin-right:auto}
-.lixi-rules summary{cursor:pointer;font-weight:800;color:#FFE3A6}
-.lixi-rules p{margin-top:8px}
-.lixi-wheel-box{position:relative;width:min(100%,440px);aspect-ratio:1;margin:0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.lixi-wheel-box.done{cursor:default}
-.lixi-wheel-box svg{display:block;width:100%;height:100%}
-.lixi-wheel-rim{position:absolute;inset:0;border-radius:50%;background:var(--gold);box-shadow:0 26px 50px rgba(44,26,14,.38),inset 0 0 0 3px #FFE3A6}
-.lixi-wheel{position:absolute;inset:6%;border-radius:50%;will-change:transform}
-.lixi-lights{position:absolute;inset:0;pointer-events:none}
-.lixi-hub{position:absolute;left:50%;top:50%;width:25%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--cream);border:4px solid var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(44,26,14,.35)}
-.lixi-hub svg{width:54%;height:auto}
-.lixi-pointer{position:absolute;left:50%;top:-2%;width:11%;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 4px 4px rgba(44,26,14,.4));z-index:2}
-.lixi-pointer svg{height:auto}
-.lixi-card-line{font-size:13px;font-weight:700;color:var(--brown);background:#FFF1DA;border:1px dashed var(--gold);border-radius:9px;padding:8px 10px;margin-bottom:12px}
-.lixi-card-line[hidden]{display:none}
-.lixi-card-line strong{color:var(--or)}
-@media(max-width:860px){
-  #lixi{padding:48px 18px 44px}
-  .lixi-wrap{grid-template-columns:minmax(0,1fr);gap:22px;text-align:center}
-  .lixi-head,.lixi-wheel-col,.lixi-act{grid-column:1;grid-row:auto}
-  .lixi-sub,.lixi-result,.lixi-rules{margin-left:auto;margin-right:auto}
-  .lixi-wheel-box{width:min(100%,340px)}
-}
-@media(prefers-reduced-motion:reduce){.lixi-result.pop,#lixi.as-popup .lixi-wrap{animation:none}}
-/* Lì xì dạng popup: cùng một khối, chỉ đổi cách hiện */
-.lixi-close{display:none}
-#lixi.as-popup:not([hidden]){position:fixed;inset:0;z-index:8000;display:flex;overflow-y:auto;overscroll-behavior:contain;padding:16px;background:rgba(30,16,6,.72)}
-#lixi.as-popup::before{display:none}
-#lixi.as-popup .lixi-wrap{width:100%;max-width:940px;margin:auto;padding:40px 36px;border-radius:24px;border:3px solid var(--gold);background:radial-gradient(120% 95% at 82% 0%,var(--or2) 0%,var(--or) 40%,#8F2A04 100%);box-shadow:0 30px 70px rgba(0,0,0,.45);animation:lixiPop .45s cubic-bezier(.2,1.3,.4,1)}
-#lixi.as-popup .lixi-wrap.no-wheel{max-width:520px}
-#lixi.as-popup .lixi-title{font-size:clamp(26px,3.4vw,40px)}
-#lixi.as-popup .lixi-wheel-box{width:min(100%,400px,70vh)}
-#lixi.as-popup .lixi-close{display:flex;position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;align-items:center;justify-content:center;border:none;border-radius:50%;background:var(--cream);color:var(--brown);font-size:24px;line-height:1;cursor:pointer}
-@media(max-width:768px){
-  #lixi.as-popup:not([hidden]){padding:10px}
-  #lixi.as-popup .lixi-wrap{gap:14px;padding:22px 14px 20px;align-content:start}
-  #lixi.as-popup .lixi-label{margin-bottom:8px}
-  #lixi.as-popup .lixi-title{margin-bottom:8px;padding:0 8px}
-  #lixi.as-popup .lixi-sub{font-size:14px;line-height:1.6}
-  #lixi.as-popup .lixi-wheel-box{width:min(100%,300px,36vh)}
-  #lixi.as-popup .lixi-wheel-box.done{width:min(100%,200px,25vh)}
-  #lixi.as-popup .lixi-wrap:has(.lixi-wheel-box.done) .lixi-sub{display:none}
-}
-
 </style>
 </head>
 <body>
@@ -981,43 +904,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 </section>
 
-<!-- LÌ XÌ CUỐI NĂM: ẩn cho tới khi máy chủ nói đang mở hoặc máy này đang giữ lì xì -->
-<section id="lixi" hidden data-testid="lixi-section">
-  <div class="container lixi-wrap" id="lixiWrap">
-    <button type="button" class="lixi-close" data-testid="lixi-close" aria-label="Đóng" onclick="lixiClose()">&times;</button>
-    <div class="lixi-head">
-      <span class="lixi-label">Lì xì cuối năm</span>
-      <h2 class="lixi-title">Mở lì xì, nhận giá sách của riêng bạn</h2>
-      <p class="lixi-sub">Sách in Ecom Truyền Kỳ từ <strong id="lixiMin">69.000đ</strong> đến <strong id="lixiMax">109.000đ</strong>, tặng kèm Ebook. Giá niêm yết 420.000đ.</p>
-    </div>
-    <div class="lixi-wheel-col" id="lixiWheelCol">
-      <div class="lixi-wheel-box" id="lixiWheelBox" onclick="lixiOpen()">
-        <div class="lixi-wheel-rim"></div>
-        <div class="lixi-wheel" id="lixiWheel" data-testid="lixi-wheel"></div>
-        <div class="lixi-lights" id="lixiLights" aria-hidden="true"></div>
-        <div class="lixi-hub" aria-hidden="true">
-          <svg viewBox="0 0 48 64"><rect x="2" y="2" width="44" height="60" rx="7" fill="#E8520A"/><path d="M2 9a7 7 0 0 1 7-7h30a7 7 0 0 1 7 7v7C38 26 31 29 24 29S10 26 2 16z" fill="#B93A05"/><circle cx="24" cy="29" r="9" fill="#F5A623" stroke="#FFE3A6" stroke-width="2"/><rect x="20.5" y="25.5" width="7" height="7" fill="#B93A05"/><path d="M12 48h24M16 54h16" stroke="#FFE3A6" stroke-width="3" stroke-linecap="round"/></svg>
-        </div>
-        <div class="lixi-pointer" data-testid="lixi-pointer" aria-hidden="true">
-          <svg viewBox="0 0 40 52"><path d="M20 50 3 18C-1 9 8 2 20 2s21 7 17 16z" fill="#FFF8F0" stroke="#2C1A0E" stroke-width="3" stroke-linejoin="round"/><circle cx="20" cy="16" r="6" fill="#E8520A"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="lixi-act">
-      <button type="button" class="lixi-open" id="lixiOpenBtn" data-testid="lixi-open" onclick="lixiOpen()" hidden>Mở lì xì</button>
-      <div class="lixi-msg" id="lixiMsg" data-testid="lixi-message" role="status" hidden></div>
-      <div class="lixi-result" id="lixiResult" hidden>
-        <div class="lixi-result-label">Lì xì của bạn</div>
-        <div id="lixiPriceRow" class="lixi-price-row">
-          <div class="lixi-result-price" id="lixiPrice" data-testid="lixi-result-price"></div>
-          <div class="lixi-result-what">Giá một cuốn sách in, tặng kèm Ebook</div>
-        </div>
-        <button type="button" class="lixi-buy" id="lixiBuyBtn" data-testid="lixi-buy" onclick="lixiBuy()"></button>
-        <p class="lixi-result-note" id="lixiNote">Mua nhiều cuốn đều tính giá này, tối đa 10 cuốn một đơn, tới 23:59 ngày 31/12/2026. Bạn mua ngay trên trình duyệt này để giữ giá.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- AUDIENCE SELF-IDENTIFY -->
 <section class="audience-sec" id="audience">
@@ -1460,7 +1346,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="price-ico">📚</span>
         <div class="price-amt"><span>₫</span>420.000</div>
         <div class="price-save">Tiết kiệm 128.000đ so với mua lẻ</div>
-        <div class="lixi-card-line" id="lixiCardLine" hidden></div>
         <p class="price-desc">Nhận Ebook đọc ngay hôm nay — có sách in để đọc chậm, ghi chú và giữ lâu dài.</p>
         <ul class="price-feats">
           <li>Nhận Ebook ngay sau khi thanh toán</li>
@@ -1778,7 +1663,7 @@ async function applyCoupon() {
   try {
     const res  = await fetch(`${WORKER_URL}/validate-coupon`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ product, coupon_code: code, quantity, device_id: lixiDeviceId() }),
+      body: JSON.stringify({ product, coupon_code: code, quantity }),
     });
     const data = await res.json();
     if (stale()) return;
@@ -1786,9 +1671,7 @@ async function applyCoupon() {
       validatedCoupon = { code, original_amount: data.original_amount, discount_amount: data.discount_amount, final_amount: data.final_amount };
       const saved = data.discount_amount.toLocaleString('vi-VN');
       const final = data.final_amount.toLocaleString('vi-VN');
-      resultEl.textContent = code.startsWith('LIXI-')
-        ? (lixi.formNote || `Đã áp lì xì của bạn, còn ${final}đ.`)
-        : `✅ Mã hợp lệ — Giảm ${saved}đ, còn ${final}đ`;
+      resultEl.textContent = `✅ Mã hợp lệ — Giảm ${saved}đ, còn ${final}đ`;
       resultEl.className = 'coupon-result ok';
       updatePriceDisplay();
     } else {
@@ -1842,7 +1725,6 @@ function setQuantity(value, resetCoupon = true) {
     result.className = 'coupon-result fail';
   }
   updatePriceDisplay();
-  if (resetCoupon) lixiSyncForm();
 }
 
 function changeQuantity(delta) {
@@ -1931,7 +1813,6 @@ function onRadioChange(radio) {
   }
   document.getElementById('radioErr').style.display = 'none';
   updatePriceDisplay();
-  lixiSyncForm();
 }
 
 // ── Pricing cards → jump to form + auto select ──────────
@@ -2020,7 +1901,7 @@ async function doOrder() {
       body: JSON.stringify({
         name, phone: phoneClean, email, product, quantity, address, note, coupon_code,
         is_invoice_requested, invoice_company_name, invoice_tax_code, invoice_company_address, invoice_email,
-        fbp: getCookie('_fbp'), fbc: getCookie('_fbc'), device_id: lixiDeviceId(),
+        fbp: getCookie('_fbp'), fbc: getCookie('_fbc'),
       }),
     });
     const data = await res.json();
@@ -2135,7 +2016,6 @@ function startPolling(orderId) {
         const paidItemPrice = paidQuantity > 0 ? Math.round(paidAmount / paidQuantity) : paidAmount;
 
         stopAll(); showSuccess();
-        lixiLoad(); // lì xì chuyển sang "đã dùng"
 
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
@@ -2556,270 +2436,6 @@ function doCloseQRAndGoHome() {
   goHomeSection();
 }
 
-// ── Lì xì cuối năm ───────────────────────────────────────
-// Máy chủ chọn giá và giữ dữ liệu gốc. Trang chỉ diễn lại kết quả đã lưu.
-const LIXI_SLOTS = [69000, 89000, 109000, 79000, 99000, 69000, 89000, 109000, 79000, 99000];
-const LIXI_DEVICE_KEY = 'etk_lixi_device';
-const lixiKey = new URLSearchParams(location.search).get('lixi') || '';
-const lixi = { open: false, spin: null, prizes: [], rotation: 0, busy: false, fresh: false, memoryDevice: null, message: '', formNote: '', syncing: false, popped: false };
-const botBuyDefault = { text: document.getElementById('botBuy').textContent, html: document.getElementById('botText').innerHTML };
-
-const lixiEl = (id) => document.getElementById(id);
-const lixiMoney = (n) => Number(n).toLocaleString('vi-VN') + 'đ';
-
-function lixiRandomId() {
-  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-  const bytes = crypto.getRandomValues(new Uint8Array(16)); // trang http trên điện thoại không có randomUUID
-  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-function lixiDeviceId() {
-  try {
-    const saved = localStorage.getItem(LIXI_DEVICE_KEY);
-    if (/^[A-Za-z0-9-]{16,64}$/.test(saved || '')) return saved;
-  } catch (_) {}
-  if (!lixi.memoryDevice) lixi.memoryDevice = lixiRandomId();
-  try { localStorage.setItem(LIXI_DEVICE_KEY, lixi.memoryDevice); } catch (_) {}
-  return lixi.memoryDevice;
-}
-
-// Không dùng devicePixelRatio (đổi khi phóng to) và userAgent (đổi giữa Facebook và Chrome).
-function lixiTraits() {
-  const s = window.screen || {};
-  const a = Number(s.width) || 0, b = Number(s.height) || 0;
-  let zone = '';
-  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) {}
-  return `${Math.min(a, b)}x${Math.max(a, b)}|${zone}|${navigator.hardwareConcurrency || 0}|${navigator.maxTouchPoints || 0}`;
-}
-
-function lixiBuildWheel() {
-  const point = (deg, r) => {
-    const rad = deg * Math.PI / 180;
-    return `${(200 + r * Math.sin(rad)).toFixed(2)} ${(200 - r * Math.cos(rad)).toFixed(2)}`;
-  };
-  const slices = LIXI_SLOTS.map((price, i) => {
-    const light = i % 2 === 0;
-    return `<g data-price="${price}">
-      <path d="M200 200L${point(i * 36, 200)}A200 200 0 0 1 ${point(i * 36 + 36, 200)}Z" fill="${light ? '#FFF8F0' : '#E8520A'}" stroke="#F5A623" stroke-width="2"/>
-      <text x="200" y="54" transform="rotate(${i * 36 + 18} 200 200)" text-anchor="middle" font-family="'Be Vietnam Pro',sans-serif" font-size="34" font-weight="900" fill="${light ? '#B93A05' : '#FFF8F0'}">${price / 1000}k</text>
-    </g>`;
-  }).join('');
-  lixiEl('lixiWheel').innerHTML = `<svg viewBox="0 0 400 400" role="img" aria-label="Vòng quay giá lì xì">${slices}</svg>`;
-  const lights = Array.from({ length: 20 }, (_, i) =>
-    `<circle cx="${point(i * 18 + 9, 188).split(' ')[0]}" cy="${point(i * 18 + 9, 188).split(' ')[1]}" r="4.5" fill="#FFF8F0"/>`).join('');
-  lixiEl('lixiLights').innerHTML = `<svg viewBox="0 0 400 400">${lights}</svg>`;
-}
-
-/** Quay (hoặc nhảy thẳng) tới ô có giá này. Trả Promise xong khi kim đã dừng. */
-function lixiSpinTo(price, instant) {
-  const wheel = lixiEl('lixiWheel');
-  const slots = LIXI_SLOTS.map((p, i) => (p === price ? i : -1)).filter((i) => i >= 0);
-  if (!slots.length) return Promise.resolve();
-  const index = slots[Math.floor(Math.random() * slots.length)];
-  const jitter = Math.random() * 24 - 12; // kim không chạm vạch
-  const still = instant || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  lixi.rotation = Math.ceil(lixi.rotation / 360) * 360 + 360 * 5 - (index * 36 + 18) + jitter;
-
-  return new Promise((resolve) => {
-    wheel.style.transition = still ? 'none' : 'transform 4s cubic-bezier(.15,.62,.12,1)';
-    void wheel.offsetWidth;
-    if (still) {
-      wheel.style.transform = `rotate(${lixi.rotation}deg)`;
-      return resolve();
-    }
-    let done = false;
-    const end = () => { if (done) return; done = true; wheel.removeEventListener('transitionend', end); resolve(); };
-    wheel.addEventListener('transitionend', end);
-    wheel.style.transform = `rotate(${lixi.rotation}deg)`;
-    setTimeout(end, 4400); // tab chạy nền có thể không bắn transitionend
-  });
-}
-
-function lixiRender() {
-  const spin = lixi.spin;
-  const unused = Boolean(spin && !spin.used);
-  const show = lixi.open || unused;
-  lixiEl('lixi').hidden = !show;
-
-  lixiEl('lixiWheelCol').hidden = !lixi.open;
-  lixiEl('lixiWrap').classList.toggle('no-wheel', !lixi.open);
-  lixiEl('lixiWheelBox').classList.toggle('done', Boolean(spin));
-
-  const openBtn = lixiEl('lixiOpenBtn');
-  openBtn.hidden = !(lixi.open && !spin);
-  openBtn.disabled = lixi.busy;
-  openBtn.textContent = lixi.busy ? 'Đang mở...' : 'Mở lì xì';
-
-  const message = lixi.message || (spin && spin.used ? 'Lì xì này đã dùng. Cảm ơn bạn đã mua sách.'
-    : spin && !lixi.fresh ? 'Bạn đã mở lì xì rồi. Đây là lì xì của bạn.' : '');
-  lixiEl('lixiMsg').textContent = message;
-  lixiEl('lixiMsg').hidden = !message;
-
-  lixiEl('lixiResult').hidden = !unused;
-  if (unused) {
-    lixiEl('lixiPrice').textContent = lixiMoney(spin.price);
-    lixiEl('lixiBuyBtn').textContent = `Mua sách giá ${lixiMoney(spin.price)}`;
-  }
-
-  if (lixi.prizes.length) {
-    const prices = lixi.prizes.map((p) => p.price);
-    lixiEl('lixiMin').textContent = lixiMoney(Math.min(...prices));
-    lixiEl('lixiMax').textContent = lixiMoney(Math.max(...prices));
-  }
-
-  const cardLine = lixiEl('lixiCardLine');
-  cardLine.hidden = !unused;
-  if (unused) cardLine.innerHTML = `Lì xì của bạn: <strong>${lixiMoney(spin.price)}</strong>`;
-
-  const botBuy = lixiEl('botBuy');
-  const botText = lixiEl('botText');
-  if (unused) {
-    botBuy.textContent = `Mua giá ${lixiMoney(spin.price)}`;
-    botBuy.href = '#order';
-    botText.innerHTML = `Lì xì của bạn: sách in kèm Ebook <strong>${lixiMoney(spin.price)}</strong>`;
-  } else if (lixi.open && !spin) {
-    botBuy.textContent = 'Mở lì xì';
-    botBuy.href = '#lixi';
-    botText.innerHTML = 'Mở lì xì, nhận giá sách in kèm Ebook';
-  } else {
-    botBuy.textContent = botBuyDefault.text;
-    botBuy.href = '#pricing';
-    botText.innerHTML = botBuyDefault.html;
-  }
-
-  // Đã dùng thì gỡ mã khỏi form để đơn sau không bị từ chối oan.
-  const coupon = lixiEl('f-coupon');
-  if (spin && spin.used && coupon.value.trim().toUpperCase() === spin.code) lixiRemoveCode('');
-}
-
-function lixiRemoveCode(note) {
-  lixiEl('f-coupon').value = '';
-  validatedCoupon = null;
-  lixiEl('couponResult').textContent = note;
-  lixiEl('couponResult').className = note ? 'coupon-result fail' : 'coupon-result';
-  updatePriceDisplay();
-}
-
-/** Giữ form đúng với lì xì đang có. Mã khác do khách tự gõ thì không đụng. */
-function lixiSyncForm() {
-  if (!lixi.spin || lixi.spin.used || lixi.syncing) return;
-  const input = lixiEl('f-coupon');
-  const code = input.value.trim().toUpperCase();
-  if (code && !code.startsWith('LIXI-')) return;
-  let product = getSelectedProduct();
-  if (!product) return;
-
-  lixi.syncing = true;
-  try {
-    if (product === 'ebook') {
-      if (code) lixiRemoveCode('Lì xì áp dụng cho Sách in tặng kèm Ebook. Đơn Ebook tính giá thường.');
-      return;
-    }
-    lixi.formNote = '';
-    if (product === 'sach') {
-      const combo = document.querySelector('input[name="product"][value="combo"]');
-      combo.checked = true;
-      onRadioChange(combo);
-      lixi.formNote = `Lì xì của bạn gồm sách in và Ebook, giá ${lixiMoney(lixi.spin.price)} một cuốn.`;
-    }
-    input.value = lixi.spin.code;
-    applyCoupon();
-  } finally {
-    lixi.syncing = false;
-  }
-}
-
-function lixiPopup() {
-  if (lixiEl('lixi').hidden) return;
-  lixiEl('lixi').classList.add('as-popup');
-  document.body.style.overflow = 'hidden';
-}
-
-function lixiClose() {
-  if (!lixiEl('lixi').classList.contains('as-popup')) return;
-  lixiEl('lixi').classList.remove('as-popup');
-  document.body.style.overflow = '';
-}
-
-// Tự bật một lần mỗi lượt tải. Không chen vào đơn đang chờ chuyển khoản hay lúc khách đang gõ.
-function lixiAutoPopup() {
-  if (lixi.popped) return;
-  const ready = lixi.spin ? !lixi.spin.used : lixi.open;
-  if (!ready) return;
-  lixi.popped = true;
-  if (docDon() || (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) return;
-  lixiPopup();
-}
-
-function lixiBuy() {
-  if (!lixi.spin || lixi.spin.used) return;
-  lixiClose();
-  lixiEl('f-coupon').value = lixi.spin.code;
-  selectProduct('combo'); // giữ số cuốn khách đã chọn
-  lixiEl('f-name').scrollIntoView({ block: 'center', behavior: 'instant' }); // tới thẳng ô điền, không dừng ở phần giới thiệu
-}
-
-async function lixiLoad() {
-  if (lixi.busy) return;
-  try {
-    const query = `device=${encodeURIComponent(lixiDeviceId())}` + (lixiKey ? `&key=${encodeURIComponent(lixiKey)}` : '');
-    const res = await fetch(`${WORKER_URL}/lucky/config?${query}`, { cache: 'no-store' });
-    const data = await res.json();
-    if (!data.ok || lixi.busy) return;
-    lixi.open = Boolean(data.open);
-    lixi.prizes = data.prizes || [];
-    const restored = data.spin && (!lixi.spin || lixi.spin.code !== data.spin.code);
-    lixi.spin = data.spin || null;
-    lixi.message = '';
-    if (restored) { lixi.fresh = false; lixiSpinTo(data.spin.price, true); }
-    lixiRender();
-    lixiSyncForm();
-    if (lixiEl('lixi').hidden) lixiClose();
-    lixiAutoPopup();
-  } catch (_) {
-    // Máy chủ không trả lời: giữ nguyên trang giá thường.
-  }
-}
-
-async function lixiOpen() {
-  if (lixi.busy || !lixi.open || lixi.spin) return;
-  lixi.busy = true;
-  lixi.message = '';
-  lixiRender();
-  try {
-    const res = await fetch(`${WORKER_URL}/lucky/spin`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ device_id: lixiDeviceId(), traits: lixiTraits(), key: lixiKey || undefined }),
-    });
-    const data = await res.json();
-    if (!data.ok) {
-      lixi.message = data.error || 'Có lỗi khi mở lì xì. Bạn tải lại trang rồi thử lại.';
-      return;
-    }
-    // Vòng quay chỉ bắt đầu sau khi máy chủ đã lưu. Lì xì cũ thì hiện thẳng.
-    await lixiSpinTo(data.spin.price, data.existing);
-    lixi.spin = data.spin;
-    lixi.fresh = !data.existing;
-    lixiEl('lixiResult').classList.toggle('pop', lixi.fresh);
-  } catch (_) {
-    lixi.message = 'Chưa kết nối được. Bạn bấm lại, lì xì không bị mất.';
-  } finally {
-    lixi.busy = false;
-    lixiRender();
-    lixiSyncForm();
-    if (lixi.fresh && lixi.spin) lixiEl('lixiResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-}
-
-lixiEl('botBuy').addEventListener('click', (e) => {
-  if (lixi.spin && !lixi.spin.used) { e.preventDefault(); lixiBuy(); }
-  else if (lixi.open && !lixi.spin) { e.preventDefault(); lixiPopup(); }
-});
-lixiEl('lixi').addEventListener('click', (e) => { if (e.target === lixiEl('lixi')) lixiClose(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lixiClose(); });
-window.addEventListener('pageshow', (e) => { if (e.persisted) lixiLoad(); });
-lixiBuildWheel();
-lixiLoad();
 </script>
 <script>
 window.addEventListener('load', () => {
